@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Required by Google before the Alex Finance Analytics OAuth app can be
+// published (Branding page: home page + privacy policy links on an authorized
+// domain). Text approved by Shaheen on 2026-12-02. Kept out of the nav as a
+// utility page; it only has to exist at a public URL.
+const description = 'Privacy for Alex Finance Analytics, a private tool that reads my own YouTube statistics.';
+---
+
+<Base title="Privacy" description={description} path="/privacy" utility>
+  <article class="page">
+    <header class="page-head">
+      <h1>Privacy</h1>
+    </header>
+
+    <div class="body">
+      <p>
+        Alex Finance Analytics is a private tool I use to read the statistics of
+        my own YouTube channel.
+      </p>
+      <p>
+        It reads view, watch-time and subscriber numbers through Google's
+        read-only YouTube Analytics access. It cannot post, edit or delete
+        anything.
+      </p>
+      <p>
+        The numbers are stored on my own server and used only for my own
+        reports. Nothing is shared or sold.
+      </p>
+      <p>
+        To remove its access, go to
+        <a href="https://myaccount.google.com/permissions" rel="noopener" target="_blank">myaccount.google.com/permissions</a>
+        and remove Alex Finance Analytics.
+      </p>
+      <p>Contact: through the <a href="/contact">contact page</a> on this site.</p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .page {
+    max-width: var(--maxw);
+    margin-inline: auto;
+    padding: var(--s-6) var(--gutter) var(--s-5);
+  }
+  .page-head h1 {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    letter-spacing: -0.02em;
+  }
+  .body {
+    margin-top: var(--s-4);
+    display: grid;
+    gap: var(--s-3);
+    max-width: 60ch;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .body a { color: var(--ink); }
+</style>
